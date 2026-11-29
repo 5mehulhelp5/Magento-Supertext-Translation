@@ -105,6 +105,7 @@ jobs:
           # Magento's rules: at least 12 characters with letters and digits.
           for v in DEMO_ADMIN_PASSWORD DEMO_EDITOR_PASSWORD; do
             value="E2e$(openssl rand -hex 16)"
+            # nosemgrep: unsafe-add-mask-workflow-command -- a random value made for this run only, masked so it stays out of the log
             echo "::add-mask::$value"
             echo "$v=$value" >> "$GITHUB_ENV"
           done

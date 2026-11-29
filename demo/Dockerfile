@@ -49,5 +49,7 @@ COPY demo/entrypoint.sh /usr/local/bin/supertext-demo-entrypoint
 RUN chmod +x /usr/local/bin/supertext-demo-entrypoint && chown -R www-data:www-data /var/www/magento
 
 WORKDIR /var/www/magento
+# nosemgrep: missing-user-entrypoint -- demo image: Apache starts as root to bind the port and runs PHP as www-data
 ENTRYPOINT ["supertext-demo-entrypoint"]
+# nosemgrep: missing-user -- demo image: Apache starts as root to bind the port and runs PHP as www-data
 CMD ["apache2-foreground"]
